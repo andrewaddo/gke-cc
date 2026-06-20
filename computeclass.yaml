@@ -1,0 +1,20 @@
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: worker-compute-class
+spec:
+  # activeMigration:
+  #   optimizeRulePriority: true
+  nodePoolAutoCreation:
+    enabled: true
+  priorities:
+  - machineFamily: e2
+    minCores: 4
+    spot: true
+  - machineFamily: t2d
+    minCores: 4
+    spot: false
+  - machineFamily: n1
+    minCores: 4
+    spot: true
+  whenUnsatisfiable: ScaleUpAnyway

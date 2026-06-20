@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-worker
+  labels:
+    app: sample-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sample-worker
+  template:
+    metadata:
+      labels:
+        app: sample-worker
+    spec:
+      nodeSelector:
+        cloud.google.com/compute-class: worker-compute-class
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        resources:
+          requests:
+            cpu: "2"
+            memory: "4Gi"
